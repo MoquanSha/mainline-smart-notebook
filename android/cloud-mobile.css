@@ -1,0 +1,140 @@
+/* Android keeps the notebook palette and gives the reading pane the available height. */
+:root{--ink:#191b26;--muted:#686e80;--line:#e1e4ec;--accent:#5261cd;--accent-strong:#4756c8;--soft:#f1f3fb;color-scheme:light;}
+body{margin:0;background:#fff;color:var(--ink);font-family:Inter,"Microsoft YaHei UI","Noto Sans CJK SC",system-ui,sans-serif;-webkit-tap-highlight-color:transparent;}
+#root{min-height:100dvh;}
+.web-shell.android-workspace{box-sizing:border-box;margin:0;padding:0;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;width:100%;height:100dvh;min-height:0;overflow:hidden;background:white;}
+.notebook-top{position:relative;z-index:1;box-sizing:border-box;min-height:48px;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:1px max(12px,env(safe-area-inset-right)) 1px max(12px,env(safe-area-inset-left));border-bottom:1px solid var(--line);background:white;}
+.notebook-brand{display:flex;align-items:center;gap:8px;white-space:nowrap;color:var(--ink);}
+.notebook-brand img{width:30px;height:30px;object-fit:contain;}
+.notebook-brand strong{font-size:15px;line-height:1.2;letter-spacing:-.02em;}
+.notebook-top .header-actions{display:flex;align-items:center;gap:3px;}
+.notebook-top .header-actions button{border:0;background:transparent;display:inline-flex;align-items:center;justify-content:center;gap:4px;min-width:44px;min-height:44px;margin:0;padding:0 6px;color:var(--muted);font-size:12px;}
+.notebook-top .header-actions .sync-badge{padding:0 5px;font-weight:550;}
+.notebook-top .header-actions .synced{color:#27785c;}
+.notebook-top .header-actions .top-icon[aria-pressed=true]{color:var(--accent-strong);background:var(--soft);border-radius:9px;}
+.notebook-top .top-icon:disabled{opacity:.38;}
+.android-workspace .web-main.notebook-content{position:relative;overflow:auto;overscroll-behavior:contain;width:100%;min-width:0;min-height:0;padding:0;margin:0;scrollbar-gutter:auto;}
+.android-workspace .web-main>.content{box-sizing:border-box;width:100%;max-width:856px;min-width:0;margin:0 auto;padding:14px clamp(12px,3.4vw,28px) 24px;}
+.android-workspace .page-heading{position:static;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 10px;margin:0 0 12px;}
+.android-workspace .page-heading h1{font-size:clamp(21px,5.7vw,27px);line-height:1.24;font-weight:700;letter-spacing:-.035em;margin:2px 0 0;color:var(--ink);}
+.android-workspace .eyebrow{font-size:12px;line-height:17px;margin:0;font-weight:600;color:var(--muted);}
+.android-workspace .eyebrow svg{width:15px;height:15px;}
+.android-workspace .page-heading .todo-total{white-space:nowrap;background:transparent;color:var(--accent-strong);padding:0 2px;font-size:12px;line-height:18px;font-weight:600;}
+.android-workspace .todo-heading-actions{display:flex;flex-direction:column;align-items:flex-end;gap:3px;}
+.android-workspace .page-heading .todo-day{font-size:11px;font-weight:500;gap:5px;}
+.android-workspace .page-heading input[type=date]{width:auto;max-width:100%;min-height:40px;margin:0;padding:4px 7px;font-size:12px;}
+.android-workspace .todo-columns,.android-workspace .todo-column-bar{max-width:100%;min-width:0;}
+.android-workspace .composer{box-sizing:border-box;width:100%;border:1px solid var(--line);border-radius:12px;box-shadow:none;background:#fff;padding:10px 12px;margin:12px 0 6px;}
+.android-workspace .composer.todo-composer{display:flex;flex-direction:column;align-items:stretch;gap:4px;}
+.android-workspace .composer textarea{width:100%;box-sizing:border-box;min-height:64px;height:auto;resize:vertical;padding:4px 0;font-size:15px;line-height:1.55;border:0;outline-offset:2px;letter-spacing:0;}
+.android-workspace .composer-footer{min-width:0;display:flex;align-items:flex-end;flex-wrap:wrap;justify-content:flex-end;gap:6px;padding:0;}
+.android-workspace .todo-composer textarea{min-height:62px;resize:none;}
+.android-workspace .todo-composer .composer-footer{width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;}
+.android-workspace .todo-composer .composer-footer:has(.todo-column-select){grid-template-columns:auto minmax(0,1fr) auto;}
+.android-workspace .todo-composer .todo-column-select{width:auto;min-width:0;max-width:80px;}
+.android-workspace .todo-composer .todo-date{width:100%;min-width:0;max-width:132px;display:block;margin:0;}
+.android-workspace .todo-composer .todo-date .date-copy{display:none;}
+.android-workspace .todo-composer .todo-date input{display:block;width:100%;min-width:0;}
+.android-workspace .todo-composer .composer-footer .primary{width:auto;white-space:nowrap;}
+.android-workspace .todo-date input{font-variant-numeric:tabular-nums;min-height:32px;max-width:134px;box-sizing:border-box;font-size:12px;}
+.android-workspace .composer-footer .primary{min-width:0;min-height:35px;padding:7px 13px;font-size:13px;}
+.android-workspace .todo-capture-note{font-size:11px;line-height:1.55;color:var(--muted);margin:5px 0 15px;}
+.android-workspace .todo-list{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:white;}
+.android-workspace .phone-todo{border:0;border-bottom:1px solid var(--line);border-radius:0;margin:0;padding:0 4px;min-height:0;box-shadow:none;}
+.android-workspace .phone-todo:last-child{border-bottom:0;}
+.android-workspace .phone-todo.pinned{background:#f6f7ff;box-shadow:none;}
+.android-workspace .phone-todo .todo-row{display:grid;grid-template-columns:auto 44px minmax(0,1fr) auto 44px;align-items:center;gap:0;min-height:52px;}
+.android-workspace .phone-todo .drag-handle{grid-column:1;display:grid;place-items:center;width:18px;min-height:44px;padding:0;border:0;background:transparent;color:#9298aa;}
+.android-workspace .phone-todo .check{grid-column:2;display:grid;place-items:center;width:44px;height:44px;padding:0;margin:0;border:0;background:transparent;}
+.android-workspace .phone-todo .check span{width:18px;height:18px;display:grid;place-items:center;border:1.4px solid #a8b1c4;border-radius:5px;background:#fff;color:var(--accent-strong);}
+.android-workspace .phone-todo .todo-copy{min-width:0;padding:6px 2px 6px 0;}
+.android-workspace .phone-todo h3{margin:0;font-size:14.5px;font-weight:620;line-height:1.42;letter-spacing:0;overflow-wrap:anywhere;color:var(--ink);}
+.android-workspace .phone-todo .muted{margin:2px 0 0;font-size:12px;line-height:1.5;overflow-wrap:anywhere;}
+.android-workspace .todo-meta{display:flex;align-items:center;flex-wrap:wrap;gap:0 8px;}
+.android-workspace .todo-meta small{display:inline-flex;align-items:center;gap:3px;color:var(--muted);font-size:11px;line-height:1.5;}
+.android-workspace .todo-meta .pin-label{color:var(--accent-strong);}
+.android-workspace .todo-meta .todo-column-picker{min-width:0;max-width:100%;min-height:24px;vertical-align:middle;}
+.android-workspace .phone-todo .todo-tool{display:inline-flex;align-items:center;justify-content:center;gap:1px;min-width:44px;min-height:44px;margin:0;padding:0 2px;background:transparent;border:0;color:#697288;}
+.android-workspace .todo-tool small{font-size:11px;line-height:1;}
+.android-workspace .todo-tool[aria-expanded=true]{background:var(--soft);color:var(--accent-strong);}
+.android-workspace .task-action-strip:not([hidden]){display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:4px;border-top:1px solid var(--line);}
+.android-workspace .task-action-strip button,.android-workspace .assign-action{display:inline-flex;align-items:center;min-height:44px;padding:0 10px;font-size:13px;color:var(--accent-strong);background:transparent;border:0;}
+.android-workspace .assign-action{position:relative;gap:3px;}
+.android-workspace .assign-action .todo-column-picker{position:static;min-width:0;min-height:0;opacity:1;}
+.android-workspace .task-notes:not([hidden]){padding:8px 10px 12px;border-top:1px solid var(--line);}
+.android-workspace .markdown,.android-workspace .record{overflow-wrap:anywhere;}
+.android-workspace .markdown img,.android-workspace .comment img{max-width:100%;}
+.android-workspace .settings-card,.android-workspace .diary-stats,.android-workspace .record,.android-workspace .journal-card{box-shadow:none;}
+.android-workspace .web-main>.proposal-rail,.android-workspace .web-main>.proposal-rail.is-open{position:relative;top:auto;right:auto;bottom:auto;max-width:856px;width:auto;margin:auto;border:0;padding:0 16px 18px;}
+.android-workspace nav.notebook-nav{position:relative;inset:auto;z-index:1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;box-sizing:border-box;align-items:stretch;padding:3px 8px max(4px,env(safe-area-inset-bottom));background:white;border:0;border-top:1px solid var(--line);}
+.android-workspace nav.notebook-nav button{display:grid;align-content:center;justify-items:center;gap:1px;min-width:0;min-height:44px;margin:0;padding:2px 0;color:#687184;font-size:11px;font-weight:550;border:0;border-radius:0;background:transparent;box-shadow:none;}
+.android-workspace nav.notebook-nav button>span{display:grid;place-items:center;min-width:38px;height:24px;border-radius:8px;background:transparent;}
+.android-workspace nav.notebook-nav button[aria-current=page]{color:var(--accent-strong);}
+.android-workspace nav.notebook-nav button[aria-current=page]>span{background:var(--soft);}
+.offline-note,.pending{border-radius:8px;padding:8px 11px;margin:0 0 13px;font-size:13px;line-height:1.5;}
+.offline-note{background:#fff5e8;color:#785820;}
+.local-notebook{display:inline-block;color:var(--accent-strong);font-size:14px;font-weight:600;margin:14px 0;text-underline-offset:4px;}
+main.login{box-sizing:border-box;max-width:412px;width:100%;margin:0 auto;padding:clamp(22px,6dvh,54px) 20px 24px;color:var(--ink);background:white;text-align:left;}
+.login-identity{display:flex;align-items:center;gap:8px;margin-bottom:21px;font-size:16px;}
+.login-identity img{width:34px;height:34px;object-fit:contain;}
+main.login h1{font-size:25px;line-height:1.25;color:var(--ink);letter-spacing:-.035em;margin:0 0 6px;}
+main.login .login-description,.scan-code p{color:var(--muted);font-size:14px;line-height:1.5;}
+main.login .login-primary,main.login .login-secondary{display:block;width:100%;min-height:44px;border-radius:9px;font-size:14px;font-weight:600;margin:7px 0;}
+main.login .login-primary{margin-top:16px;color:#fff;background:var(--accent-strong);}
+main.login .login-secondary{background:white;border:1px solid var(--line);color:var(--ink);}
+main.login .other-logins{font-size:13px;color:var(--muted);margin-top:16px;}
+main.login .other-logins button{margin:8px 0;}
+main.login .legal-links{justify-content:flex-start;}
+main.login .qr{display:block;width:min(100%,242px);height:auto;margin:18px auto 12px;object-fit:contain;}
+main.login .scan-code small{color:var(--muted);font-size:12px;}
+.email-access input{font-size:16px;max-width:100%;box-sizing:border-box;}
+.modal-backdrop{overflow-y:auto;}
+.link-reminder{border:1px solid var(--line);border-radius:10px;background:var(--soft);padding:10px 12px;margin-bottom:12px;}
+.link-reminder p{margin:0 0 6px;}
+.link-reminder button{min-height:44px;font-size:13px;}
+.android-workspace .settings-card{padding:14px;margin:12px 0;font-size:13px;}
+.android-workspace .settings-row{padding:8px 0;gap:4px 10px;overflow-wrap:anywhere;}
+.android-workspace .settings-buttons{margin-top:10px;gap:6px;}
+.android-workspace .settings-card h2,.android-workspace .content .section-title h2,.android-workspace .composer-heading h2{font-size:17px;margin:0;}
+.android-workspace .section-title{margin:14px 0 8px;gap:8px;}
+.android-workspace .stats{gap:7px;margin:14px 0;}
+.android-workspace .stats section{padding:10px;min-width:0;}
+.android-workspace .stats strong{font-size:21px;}
+.android-workspace .record,.android-workspace .journal-card{padding:12px;margin:8px 0;}
+.android-workspace .record-meta{gap:4px 8px;margin-bottom:6px;}
+.android-workspace .journal-card>h3{font-size:16px;margin:4px 0 8px;}
+.android-workspace .record-group{padding:10px 0;margin:14px 0;}
+.android-workspace .markdown{font-size:14px;line-height:1.58;}
+.android-workspace .content-diary .composer-heading{padding:10px 12px 0;}
+.android-workspace .content-diary .composer{margin:0 0 10px;}
+.android-workspace .diary-stats{margin:12px 0 0;}
+.android-workspace .diary-stats span{padding:7px;}
+.android-workspace .diary-stats strong{font-size:17px;}
+.android-workspace .diary-overview,.android-workspace .diary-context{padding:12px;margin:10px 0;}
+.android-workspace .diary-overview .section-title{margin:0 0 7px;}
+.android-workspace .diary-refresh{margin:0 0 8px;}
+.android-workspace .diary-refresh button{min-height:40px;}
+.android-workspace .diary-context>summary,.android-workspace .history>summary{font-size:14px;}
+.android-workspace .composer-heading{margin:0 0 5px;}
+.android-workspace .content-journal .composer{margin:0 0 12px;}
+.android-workspace .content-diary .composer:focus-within,.android-workspace .content-journal .composer:focus-within{border-color:var(--accent);}
+.android-workspace .content-journal .composer textarea,.android-workspace .content-diary .composer textarea{min-height:54px;font-size:16px;}
+.android-workspace .page-heading:not(:has(.todo-day)) .eyebrow{display:none;}
+.login .email-access{margin-top:10px;}
+.email-access h2{font-size:19px;margin:14px 0 4px;}
+.email-access .muted{font-size:13px;margin:4px 0 12px;}
+.email-access form{gap:10px;}
+.email-access .auth-tabs button,.email-access input,.email-access form button,.email-access .auth-link{min-height:44px;}
+.login .legal-links,.login .local-notebook,.login .other-logins summary{font-size:13px;}
+@media(max-width:370px){.notebook-top .header-actions{gap:0;}.android-workspace .todo-composer .composer-footer{gap:4px;}}
+@media(max-width:370px){
+  .android-workspace .todo-recommend-tools .todo-recommend-refresh{min-width:36px;gap:0;font-size:0;}
+}
+@media(min-width:720px) and (min-height:500px){.android-workspace .composer textarea{min-height:82px;}.android-workspace nav.notebook-nav{padding-inline:max(10%,calc((100% - 780px)/2));}}
+
+@media(max-width:520px){
+  .android-workspace .web-todo-board .todo-composer .composer-footer{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;}
+  .android-workspace .web-todo-board .todo-entry-option{display:grid;gap:4px;min-width:0;}
+  .android-workspace .web-todo-board .todo-entry-option :is(select,input){box-sizing:border-box;width:100%;min-width:0;max-width:100%;min-height:38px;}
+  .android-workspace .web-todo-board .todo-composer .primary{grid-column:1/-1;min-height:42px;}
+}

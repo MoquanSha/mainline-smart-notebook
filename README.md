@@ -1,63 +1,135 @@
-# 主线笔记
+# 主线笔记 · 本地优先的低内存跨平台智能工作笔记本
 
-如果你想直接使用，可以让 Codex 或 Claude Code 帮你下载、安装并完成配置。
+主线笔记（Mainline Smart Notebook）是一款围绕「今日待办、灵光一现、今日小记、长期主线」设计的本地优先工作笔记本。新版已从早期 Electron 架构全面重构为 **Go 原生宿主 + 系统原生 WebView（macOS `WKWebView` / Windows `WebView2`）+ Android（原生壳 + `Go-WASM` 离线引擎）**，在保持完整多账号隔离与离线增量同步的同时，将桌面端常驻物理内存收敛至数十 MB 级别。
 
-这是主线笔记的公开源码仓库，包含 Windows 桌面端、微信小程序同步代码和 CloudBase 云函数。
+所有笔记数据、附件缓存与同步队列默认保存在本机用户目录，无需联网即可完整使用；需要多端同步时，可接入你自己部署的腾讯云开发（CloudBase）环境。
 
-## 只想使用
+---
 
-如果仓库发布了 Windows 安装包，前往 GitHub 的 **Releases** 下载即可，普通用户不需要安装 Node.js。当前首个公开版本先提供源码启动方式，安装包会单独放进 Releases，避免把个人数据和构建产物混进源码。
+## 快速构建与验证速查
 
-## 从源码启动桌面端
+```bash
+# 1. 安装运行时与前端打包依赖（Node.js 22.13+，Go 1.24+）
+npm install
+npm run setup
 
-先安装 Node.js 22 或更高版本，然后在仓库根目录双击：
+# 2. 重新编译前端静态资源（修改 frontend/ 后执行）
+npm run build:frontend
+
+# 3. 打包 macOS 原生应用（生成 ./主线笔记.app，自动完成本地签名）
+./更新Mac版.command
+
+# 4. 运行 Go 核心单元测试与全链路集成测试
+go test -v .
+npm run test:js
+```
+
+Windows PowerShell 构建入口：
+
+```powershell
+npm install
+npm run setup
+.\更新Go版.ps1
+```
+
+---
+
+## 核心特性
+
+- **四位一体的日常工作流闭环**
+  - **今日待办**：支持自定义彩色分栏、基于历史习惯与语义规则的自动分栏归类、置顶与拖拽排序、多动作待办一键拆分、跨日顺延及下一步行动智能推荐。
+  - **灵光一现**：随时记录碎片想法、清单与图文附件，支持卡片批注补充、收藏置顶、隐藏归档与回收站 15 天防误删恢复。
+  - **今日小记**：按时间线汇总当日进展、手记输入与阶段成果，支持移动端语音片段分块上传转写与 AI 每日自动归纳。
+  - **长期主线与 Codex 联动**：可关联长期目标轨道（Tracks），按每日可用时长生成待确认计划；支持可选扫描本地 Codex 会话记录提取待办提案，内置敏感凭据自动脱敏。
+- **跨平台原生低内存架构**
+  - **macOS 原生版（`darwin/arm64` & `amd64`）**：使用 Objective-C 桥接系统共享 `WKWebView`，内置标准 macOS 菜单栏快捷键（`Cmd+Z/X/C/V/A`、`Cmd+R`、`Cmd+M/H`、`Cmd+Q/W`）与原生 `NSOpenPanel` 文件选择面板；窗口最小化或隐藏时主动清理 `NSURLCache` 并触发 `debug.FreeOSMemory()` 归还物理内存（Go 宿主实测物理内存约 38 MB，后台协同进程约 29 MB）。
+  - **Windows 原生版（`windows/amd64`）**：基于 `WebView2` 构建无 Chromium 冗余体积的原生桌面端，通过 Windows Job Object 绑定后台子进程生命周期，关闭窗口零残留。
+  - **Android 原生 + 离线双模版**：同一套 Go 核心业务与分栏引擎直接交叉编译为 `engine.wasm`，在手机端无网络时即可流畅运行「本机笔记」；登录自托管云端后无缝切换多端同步视图。
+- **多账号硬隔离与系统级凭据加密**
+  - 每个账号拥有完全独立的本地工作区目录、附件存储与离线同步队列，切换账号时严格校验会话租约（Lease Token）与代数（Generation），杜绝跨账号串写。
+  - 同步令牌与模型 API Key 绝不明文落盘：macOS 使用系统登录钥匙串（Keychain）配合 AES-256-GCM 认证加密；Windows 使用系统 DPAPI 保护。
+
+---
+
+## 架构概览
 
 ```text
-一键启动源码版.cmd
+mainline-smart-notebook/
+├── main_darwin.go / webview_darwin.*   # macOS 原生宿主入口、Cocoa 菜单栏与 WKWebView 桥接
+├── main_windows.go                     # Windows WebView2 原生宿主与 Job Object 进程管理
+├── storage_darwin.go / storage_windows.go # 系统钥匙串 (Keychain / DPAPI) 凭据保护与文件锁
+├── note_*.go / todo_columns.go         # 待办分栏、小记、主线规划、AI 归纳与提案核心引擎
+├── sync_*.go / login.go / profiles.go  # 离线增量同步状态机、冲突校验、扫码配对与多账号隔离
+├── mobile_js.go                        # Android 本机模式 Go -> WebAssembly 导出桥接
+├── frontend/                           # React 19 + TypeScript 桌面与移动端共享视图组件
+├── desktop/                            # 桌面进程协同脚本与 macOS/Windows 打包工具
+├── runtime/                            # 本地服务运行时、AI 提示词 Schema 与初始化种子模板
+├── android/                            # Android 原生 WebView 宿主、语音分块上传与 APK 构建脚本
+├── tests/                              # 1.1.61 行为对等回归、离线重放与多账号切换集成测试
+└── mainline.local.example.json         # 自托管 CloudBase 与微信登录本地覆盖配置模板
 ```
 
-脚本会自动检查 Node.js，第一次启动时安装依赖，然后构建并打开桌面端。也可以在 PowerShell 中运行：
+---
+
+## 各平台构建指南
+
+### 1.1 macOS 桌面端
+
+需安装 Xcode Command Line Tools（提供 `clang`、`swift`、`sips`、`iconutil`、`codesign`）、Go 1.24+ 与 Node.js 22.13+。
+
+```bash
+# 仅重编 Go 原生宿主并快速重打包 主线笔记.app（APFS 写时复制，耗时约数秒）
+./更新Mac版.command
+
+# 连同 frontend/ 前端资源一并重新编译打包
+./更新Mac版.command --with-frontend
+```
+
+生成的 `主线笔记.app` 位于仓库根目录，可直接双击运行或拖入 `/Applications`。
+
+### 1.2 Windows 桌面端
+
+需安装 Windows 10/11（自带 Edge WebView2 Runtime）、Go 1.24+ 与 Node.js 22.13+。
 
 ```powershell
-.\一键启动源码版.cmd
+.\更新Go版.ps1
 ```
 
-## 使用手机同步
+脚本会检查正在运行的实例，完成无控制台窗口（`windowsgui`）编译、前端构建与原子替换，在根目录生成 `主线笔记-Go.exe`。
 
-手机同步需要使用者自己的微信小程序 AppID、CloudBase 环境和云函数。请先阅读小程序目录和 CloudBase 部署文档中的配置说明，不要直接连接仓库维护者的生产环境。
+### 1.3 Android 移动端
 
-完整部署步骤见 [CLOUD_BASE_SETUP.md](./CLOUD_BASE_SETUP.md)。
+需准备 JDK 17+、Android SDK（`platforms/android-34` 与 `build-tools/35.0.0+`）、Go 1.24+ 与 Node.js 22.13+。
 
-当前仓库的 Windows 构建和手机同步属于 Preview 状态。使用前请查看 Releases 和 Issues 中的已知问题。
-
-## 命令行入口
-
-```powershell
-# 进入桌面端源码目录
-Set-Location .\personal-task-workbench-4320-wechat-login-test
-
-# 安装依赖，首次运行或 package-lock.json 更新后执行
-npm ci
-
-# 启动网页开发服务
-npm run dev
-
-# 构建桌面网页资源
-npm run build
-
-# 运行自动化测试
-npm test
-
-# 检查前端代码
-npm run lint
-
-# 构建并启动 Electron 桌面开发版
-npm run desktop:dev
-
-# 构建 Windows 安装包，产物写入 release 目录
-npm run desktop:package
+```bash
+# macOS / Linux 下编译 Go-WASM 引擎、前端包与 Java 壳并签名输出 APK
+JAVA_HOME=/path/to/jdk ANDROID_HOME=/path/to/android-sdk bash android/build-mac.sh
 ```
 
-微信小程序源码位于 `wechat-mini-program-0.10.37-login-copy-20260905`。它需要在微信开发者工具中导入，并配置使用者自己的 AppID 和 CloudBase 环境；当前仓库不提供共享生产环境的自动登录配置。
+Windows 下可使用 `powershell -ExecutionPolicy Bypass -File .\android\build.ps1`。默认使用 `~/.android/debug.keystore` 或自动生成本地开发签名证书。
 
-如果只想先把云函数依赖装好，可以在仓库根目录双击 `安装小程序云函数依赖.cmd`。它会遍历小程序目录下的每个云函数并执行 `npm install`，不会上传代码，也不会连接维护者的环境。
+---
+
+## 本地数据与自托管云同步
+
+### 本地存储位置
+
+运行期产生的个人笔记与登录态均存储在操作系统用户目录，与源码仓库完全分离：
+
+| 平台 | 本地数据目录 | 凭据安全存储 |
+| :--- | :--- | :--- |
+| macOS | `~/Library/Application Support/mainline-smart-notebook-go` | macOS 登录钥匙串 + AES-256-GCM |
+| Windows | `%APPDATA%\mainline-smart-notebook-go` | Windows DPAPI |
+| Android | 应用私有沙盒存储（`IndexedDB` / 内部目录） | Android 系统应用沙盒隔离 |
+
+可通过环境变量 `MAINLINE_GO_DATA` 指定自定义的独立桌面数据目录。
+
+### 自托管多端同步（可选）
+
+开源仓库已移除维护者个人的生产环境域名与 AppID。若只需本机使用，直接编译打开即可；若需启用桌面与手机跨端云同步，请复制 `mainline.local.example.json` 为 `mainline.local.json`（已被 `.gitignore` 忽略），并按 [CLOUD_BASE_SETUP.md](./CLOUD_BASE_SETUP.md) 部署你自己的腾讯云开发环境。
+
+---
+
+## License
+
+[MIT](./LICENSE) © 2026 MoquanSha

@@ -1,0 +1,18 @@
+{
+  "version": "2.0",
+  "envId": "YOUR_CLOUDBASE_ENV_ID",
+  "functionRoot": "cloudfunctions",
+  "functions": [
+    {
+      "name": "androidWechatCode",
+      "type": "HTTP",
+      "runtime": "Nodejs20.19",
+      "handler": "index.main",
+      "timeout": 40,
+      "memorySize": 128,
+      "installDependency": false,
+      "description": "Generate an official WeChat code for the existing Android notebook login session"
+    }
+  ]
+}
+

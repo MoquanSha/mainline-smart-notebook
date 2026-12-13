@@ -1,0 +1,532 @@
+/* Android Editorial Daily Diary (Matched to Mobile Concept — Light, Apple Light & Apple Dark) */
+
+.m-diary-editorial {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: 10px;
+}
+
+/* Hero Brief Card */
+.m-diary-hero {
+  position: relative;
+  overflow: hidden;
+  background: var(--m-surface);
+  border: 1px solid var(--m-line);
+  border-radius: 18px;
+  padding: 16px 16px 12px;
+  box-shadow: 0 2px 10px rgba(17, 22, 42, 0.04);
+}
+
+.m-diary-hero::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, rgba(82, 97, 205, 0.78) 0%, var(--m-accent) 14%, #7785ef 68%, rgba(169, 180, 250, 0.55) 100%);
+}
+
+.m-diary-hero-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.m-diary-source {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--m-muted);
+}
+
+.m-diary-source svg {
+  color: var(--m-accent);
+}
+
+.m-diary-progress-pill {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  height: 24px;
+  padding: 0 10px;
+  border-radius: 999px;
+  background: var(--m-surface-soft);
+  border: 1px solid var(--m-line);
+  overflow: hidden;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--m-ink);
+}
+
+.m-diary-progress-fill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: var(--m-diary-pct, 0%);
+  background: linear-gradient(90deg, rgba(21, 128, 93, 0.24), rgba(21, 128, 93, 0.38));
+}
+
+html[data-ui-theme="apple-dark"] .m-diary-progress-fill {
+  background: linear-gradient(90deg, rgba(92, 214, 165, 0.24), rgba(92, 214, 165, 0.38));
+}
+
+.m-diary-progress-text {
+  position: relative;
+  z-index: 1;
+}
+
+.m-diary-headline {
+  margin: 0 0 12px !important;
+  font-size: 19.5px !important;
+  font-weight: 760 !important;
+  letter-spacing: -0.02em;
+  line-height: 1.32 !important;
+  color: var(--m-ink) !important;
+}
+
+/* Thematic Digest Rows */
+.m-diary-digest-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.m-diary-digest-row {
+  display: flex;
+  align-items: stretch;
+  gap: 10px;
+}
+
+.m-diary-digest-bar {
+  flex: 0 0 3.5px;
+  width: 3.5px;
+  border-radius: 99px;
+  margin: 2px 0;
+  background: var(--m-accent);
+}
+
+.m-diary-digest-row.accent-0 .m-diary-digest-bar { background: #4e5cd1; }
+.m-diary-digest-row.accent-1 .m-diary-digest-bar { background: #15805d; }
+.m-diary-digest-row.accent-2 .m-diary-digest-bar { background: #7c4ddb; }
+.m-diary-digest-row.accent-3 .m-diary-digest-bar { background: #c84b78; }
+.m-diary-digest-row.accent-4 .m-diary-digest-bar { background: #0e7c94; }
+.m-diary-digest-row.accent-5 .m-diary-digest-bar { background: #c07a18; }
+
+.m-diary-digest-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.m-diary-digest-head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-bottom: 2px;
+}
+
+.m-diary-digest-head strong {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--m-ink);
+}
+
+.m-diary-tool {
+  display: inline-flex;
+  align-items: center;
+  height: 19px;
+  padding: 0 7px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 650;
+  background: var(--m-surface-soft);
+  color: var(--m-muted);
+}
+
+.m-diary-tool.tone-gemini {
+  background: #eceffd;
+  color: #3c4ab8;
+}
+
+.m-diary-tool.tone-claude {
+  background: #f9efe3;
+  color: #9a5518;
+}
+
+.m-diary-tool.tone-codex {
+  background: #e6f4f1;
+  color: #136b58;
+}
+
+.m-diary-tool.tone-deepseek {
+  background: #e9f2fe;
+  color: #225fb8;
+}
+
+html[data-ui-theme="apple-dark"] .m-diary-tool.tone-gemini {
+  background: rgba(130, 146, 255, 0.2);
+  color: #bec8ff;
+}
+
+html[data-ui-theme="apple-dark"] .m-diary-tool.tone-claude {
+  background: rgba(242, 175, 102, 0.18);
+  color: #f4c089;
+}
+
+html[data-ui-theme="apple-dark"] .m-diary-tool.tone-codex {
+  background: rgba(92, 214, 165, 0.18);
+  color: #7ee3ba;
+}
+
+.m-diary-digest-body p {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.54;
+  color: var(--m-muted);
+}
+
+html[data-ui-theme="classic"] .m-diary-digest-body p,
+html[data-ui-theme="apple-light"] .m-diary-digest-body p {
+  color: #3a4256;
+}
+
+.m-diary-prose p {
+  margin: 0 0 8px;
+  font-size: 14px;
+  line-height: 1.62;
+  color: var(--m-ink);
+}
+
+.m-diary-prose p:last-child {
+  margin-bottom: 0;
+}
+
+.m-diary-empty {
+  margin: 2px 0 4px;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--m-muted);
+}
+
+/* Integrated 3-column Metric Rail */
+.m-diary-metric-rail {
+  margin-top: 14px;
+  padding-top: 11px;
+  border-top: 1px solid var(--m-line);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.m-diary-metric {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 5px;
+  border-right: 1px solid var(--m-line);
+  padding: 2px 4px;
+}
+
+.m-diary-metric:last-child {
+  border-right: 0;
+}
+
+.m-diary-metric strong {
+  font-size: 16px;
+  font-weight: 760;
+  font-variant-numeric: tabular-nums;
+  color: var(--m-ink);
+}
+
+.m-diary-metric span {
+  font-size: 12px;
+  color: var(--m-muted);
+}
+
+.m-diary-tomorrow {
+  margin-top: 10px;
+  padding: 8px 11px;
+  border-radius: 10px;
+  background: var(--m-carry-bg);
+  color: var(--m-carry-ink);
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.m-diary-tomorrow svg {
+  flex: 0 0 auto;
+  margin-top: 3px;
+}
+
+.m-diary-hero-actions {
+  margin-top: 8px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.m-diary-text-btn {
+  border: 0 !important;
+  background: transparent !important;
+  color: var(--m-accent-ink) !important;
+  font-size: 12.5px !important;
+  font-weight: 600;
+  padding: 4px 2px !important;
+  min-height: 30px;
+}
+
+/* Workstream Timeline Section */
+.m-diary-timeline-sec {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.m-diary-sec-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 0 2px;
+}
+
+.m-diary-sec-head h3 {
+  margin: 0;
+  font-size: 15.5px;
+  font-weight: 740;
+  letter-spacing: -0.015em;
+  color: var(--m-ink);
+}
+
+.m-diary-sec-head span {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--m-muted);
+}
+
+.m-diary-timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.m-diary-tl-item {
+  display: flex;
+  align-items: stretch;
+  gap: 10px;
+}
+
+.m-diary-tl-rail {
+  flex: 0 0 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 18px;
+}
+
+.m-diary-tl-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--m-accent);
+  box-shadow: 0 0 0 3px var(--m-accent-soft);
+  flex: 0 0 auto;
+}
+
+.m-diary-tl-item.is-completed .m-diary-tl-dot {
+  background: var(--m-ok);
+  box-shadow: 0 0 0 3px var(--m-ok-soft);
+}
+
+.m-diary-tl-item.is-blocked .m-diary-tl-dot {
+  background: var(--m-danger);
+  box-shadow: 0 0 0 3px var(--m-danger-soft);
+}
+
+.m-diary-tl-line {
+  width: 1.5px;
+  flex: 1;
+  margin-top: 6px;
+  margin-bottom: -16px;
+  background: var(--m-line);
+}
+
+.m-diary-tl-item:last-child .m-diary-tl-line {
+  display: none;
+}
+
+.m-diary-tl-card {
+  flex: 1;
+  min-width: 0;
+  background: var(--m-surface);
+  border: 1px solid var(--m-line);
+  border-radius: 16px;
+  padding: 14px 14px 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.m-diary-tl-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.m-diary-tl-time {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--m-muted);
+}
+
+.m-diary-status {
+  display: inline-flex;
+  align-items: center;
+  height: 22px;
+  padding: 0 9px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.m-diary-status.is-completed {
+  background: #187e5b;
+  color: #ffffff;
+}
+
+.m-diary-status.is-progress {
+  background: var(--m-accent);
+  color: #ffffff;
+}
+
+.m-diary-status.is-blocked {
+  background: var(--m-danger-soft);
+  color: var(--m-danger);
+}
+
+.m-diary-tl-title {
+  margin: 0;
+  font-size: 15.5px;
+  font-weight: 720;
+  line-height: 1.35;
+  color: var(--m-ink);
+}
+
+.m-diary-tl-summary {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--m-muted);
+}
+
+.m-diary-tl-outcomes {
+  list-style: none;
+  margin: 2px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.m-diary-tl-outcomes li {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--m-ok);
+  font-weight: 550;
+}
+
+.m-diary-tl-outcomes li svg {
+  flex: 0 0 auto;
+  margin-top: 3px;
+}
+
+.m-diary-tl-remaining {
+  margin-top: 2px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.m-diary-tl-rem-pill {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 7px 10px;
+  border-radius: 10px;
+  background: var(--m-carry-bg);
+  color: var(--m-carry-ink);
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.42;
+}
+
+.m-diary-tl-rem-pill svg {
+  flex: 0 0 auto;
+  margin-top: 3px;
+}
+
+/* Improved Past Diary History Buttons on Android */
+.android-workspace .history-day.is-editorial {
+  width: 100%;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  gap: 3px !important;
+  padding: 11px 4px !important;
+  border: 0 !important;
+  border-top: 1px solid var(--m-line) !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  text-align: left !important;
+}
+
+.android-workspace .history-day.is-editorial:first-of-type {
+  border-top: 0 !important;
+}
+
+.history-day-head {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.history-day-head strong {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--m-ink);
+}
+
+.history-day-head time {
+  font-size: 11.5px;
+  color: var(--m-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.android-workspace .history-day.is-editorial > span {
+  font-size: 12.5px;
+  color: var(--m-muted);
+  line-height: 1.45;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}

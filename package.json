@@ -1,0 +1,22 @@
+{
+  "name": "mainline-smart-notebook",
+  "version": "1.1.64",
+  "private": true,
+  "description": "Local-first, low-memory native work notebook (Go + WKWebView / WebView2 + Android WASM) with multi-account CloudBase sync.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "setup": "npm --prefix runtime install",
+    "build:frontend": "node frontend/build.mjs",
+    "build:mac": "node desktop/build-mac.mjs",
+    "build:mac:full": "node desktop/build-mac.mjs --with-frontend",
+    "build:win": "node desktop/update.mjs",
+    "build:android": "bash android/build-mac.sh",
+    "test:js": "NODE_PATH=$PWD/runtime/node_modules node --test tests/parity.test.mjs tests/workflow.test.mjs tests/home.test.mjs tests/todo-recommendations.test.mjs tests/todo-recommendation-refresh.test.mjs tests/accounts.test.cjs android/todo-split.test.mjs android/smart-column-match.test.mjs android/cloud-session.test.mjs android/session-renewal.test.mjs android/wechat-code.test.cjs"
+  },
+  "devDependencies": {
+    "vite": "^8.1.5"
+  }
+}

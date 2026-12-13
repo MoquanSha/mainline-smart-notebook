@@ -1,0 +1,55 @@
+html, body, #root { height:100%; width:100%; min-width:0; margin:0; }
+.phone-shell { height:100%; display:grid; grid-template-rows:auto minmax(0,1fr) auto; color:var(--ink); background:white; }
+.phone-top { display:flex; align-items:center; gap:8px; padding:1px 12px; min-height:48px; border-bottom:1px solid var(--line); }
+.phone-top img { width:30px; height:30px; object-fit:contain; }
+.phone-top strong { font-size:15px; }
+.phone-top small { color:var(--muted); font-size:11px; }
+.phone-actions { display:flex; margin-left:auto; }
+.phone-actions button,.phone-tabs button { border:0; background:transparent; color:var(--muted); }
+.phone-actions button { display:grid; place-items:center; width:44px; height:44px; }
+.phone-actions button:disabled { opacity:.35; }
+.phone-actions button[aria-pressed=true],.phone-tabs button[aria-current] { color:var(--accent-strong); }
+.phone-scroll { min-height:0; overflow:auto; overscroll-behavior:contain; }
+.phone-tabs { display:grid; grid-template-columns:repeat(4,1fr); border-top:1px solid var(--line); background:#fff; }
+.phone-tabs { padding:2px 6px max(3px,env(safe-area-inset-bottom)); }
+.phone-tabs button { min-height:44px; display:grid; justify-items:center; align-content:center; gap:2px; padding:2px; font-size:11px; }
+.phone-shell .wide-view,.phone-shell .journal-view { box-sizing:border-box; max-width:100%; width:100%; min-width:0; padding:14px clamp(12px,3.4vw,24px) 24px; }
+.phone-shell .wide-view h1,.phone-shell .journal-view h1 { font-size:clamp(21px,5.7vw,27px); line-height:1.24; }
+.phone-shell .view-header { margin-bottom:12px; gap:6px; }
+.phone-shell .todo-total { white-space:nowrap; font-size:12px; }
+.phone-shell .todo-column-bar { gap:6px; }
+.phone-shell .todo-capture { flex-direction:column; align-items:stretch; }
+.phone-shell .todo-capture textarea { min-height:78px; width:100%; }
+.phone-shell .todo-capture-actions { flex-direction:row; align-items:flex-end; flex-wrap:wrap; gap:7px; min-width:0; }
+.phone-shell .todo-capture-actions label { min-width:0; flex:1 1 98px; }
+.phone-shell .todo-capture-actions input { width:100%; min-width:0; }
+.phone-shell .todo-column-select { flex:0 1 auto; max-width:36%; margin-bottom:2px; }
+.phone-shell .todo-capture .primary-button { min-height:35px; padding-inline:10px; }
+.phone-shell .today-todo-card { grid-template-columns:16px 44px minmax(0,1fr) auto; align-items:center; gap:0 2px; padding:5px; }
+.phone-shell .today-todo-copy>strong { font-size:14.5px; line-height:1.42; }
+.phone-shell .today-todo-check { box-sizing:border-box; width:44px; height:44px; border:0; background:transparent; position:relative; display:grid; place-items:center; }
+.phone-shell .today-todo-check::before { content:""; position:absolute; width:18px; height:18px; border:1px solid #a8b1c4; border-radius:5px; }
+.phone-shell .today-todo-check svg { position:relative; }
+.phone-shell .today-todo-actions,.phone-shell .todo-comment-section { grid-column:3/-1; flex-wrap:wrap; }
+.phone-shell .today-todo-actions { justify-content:flex-start; gap:2px 8px; }
+.phone-shell .today-todo-actions button,.phone-shell .todo-comment-toggle { font-size:12px; }
+.phone-shell .today-todo-copy {grid-column:3/-1;}
+.phone-shell .today-todo-actions {grid-row:2;grid-column:3;}
+.phone-shell .today-todo-card .todo-comment-section:not(.is-open) {grid-row:2;grid-column:4;align-self:center;}
+.phone-shell .today-todo-card .todo-comment-section.is-open {grid-row:3;grid-column:2/-1;}
+.phone-shell .today-todo-card .todo-comment-toggle {min-height:40px;padding:2px 5px;}
+.phone-shell .today-todo-actions button {min-height:40px;padding-inline:3px;}
+.phone-shell .today-todo-meta { gap:4px; }
+.phone-shell .todo-column-picker { min-height:22px; }
+.phone-shell .phone-settings h1 { font-size:23px; margin:0 0 14px; }
+.phone-settings h2 { margin:22px 0 5px; font-size:16px; }
+.phone-settings p { margin:0; color:var(--muted); line-height:1.6; }
+.phone-loading,.phone-error { margin:18px 16px; }
+.phone-error { background:#fff3ee; padding:12px; border-radius:8px; }
+.phone-error button { margin-left:10px; }
+.phone-shell .journal-document {box-sizing:border-box;min-width:0;width:100%;padding:14px clamp(12px,3.4vw,24px) 24px;}
+.phone-shell .journal-document .worklog-header h1 {font-size:clamp(21px,5.7vw,27px);line-height:1.24;margin:2px 0 0;}
+.phone-shell .journal-document :is(.quick-capture-heading,.section-heading-row) h2 {font-size:17px;line-height:1.3;}
+.phone-shell .journal-document .worklog-header,.phone-shell .quick-capture-heading {margin-bottom:8px;}
+.phone-shell .journal-favorites-section,.phone-shell .journal-today-section {margin-top:12px;}
+.phone-shell .diary-view-header p,.phone-shell .diary-input-heading span {font-size:13px;line-height:1.5;}

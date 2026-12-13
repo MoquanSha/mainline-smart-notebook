@@ -1,0 +1,10 @@
+{
+  "releaseSet": "public-test-20261107",
+  "version": "1.1.61",
+  "miniVersion": "0.10.44",
+  "productName": "主线笔记测试版",
+  "appId": "com.shamoquan.mainline-smart-notebook.test",
+  "dataFolder": "mainline-smart-notebook-test",
+  "backendPort": 4421,
+  "devPort": 4320
+}

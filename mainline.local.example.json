@@ -1,0 +1,8 @@
+{
+  "cloudEnvId": "YOUR_CLOUDBASE_ENV_ID",
+  "cloudDomain": "YOUR_CLOUDBASE_DOMAIN",
+  "cloudGatewayHost": "YOUR_CLOUDBASE_ENV_ID.api.tcloudbasegateway.com",
+  "cosBucketHost": "YOUR_CLOUDBASE_COS_BUCKET_HOST",
+  "wechatMiniAppId": "wx0000000000000000",
+  "androidKeystore": ""
+}

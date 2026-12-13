@@ -1,0 +1,18 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="cn.mainlinenotes.preview" android:versionCode="14" android:versionName="1.1.64-mobile.14">
+  <uses-permission android:name="android.permission.CAMERA"/>
+  <uses-feature android:name="android.hardware.camera" android:required="false"/>
+  <uses-feature android:name="android.hardware.camera.autofocus" android:required="false"/>
+  <uses-permission android:name="android.permission.INTERNET"/>
+  <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
+  <uses-sdk android:minSdkVersion="28" android:targetSdkVersion="34"/>
+  <queries><package android:name="com.tencent.mm"/></queries>
+  <application android:label="主线笔记" android:icon="@drawable/notebook" android:theme="@android:style/Theme.Material.Light.NoActionBar"
+    android:allowBackup="false" android:usesCleartextTraffic="false">
+    <activity android:name=".NotebookActivity" android:exported="true" android:launchMode="singleTask"
+      android:configChanges="keyboardHidden|orientation|screenSize|screenLayout|smallestScreenSize" android:windowSoftInputMode="adjustResize">
+      <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+    </activity>
+    <activity android:name=".wxapi.WXEntryActivity" android:exported="true" android:launchMode="singleTask"
+      android:taskAffinity="cn.mainlinenotes.preview" android:theme="@android:style/Theme.Translucent.NoTitleBar"/>
+  </application>
+</manifest>

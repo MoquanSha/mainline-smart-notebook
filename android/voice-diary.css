@@ -1,0 +1,14 @@
+.android-workspace .voice-import { margin: 10px 0 14px; border-block: 1px solid #dedfe6; }
+.android-workspace .voice-import > summary { padding: 12px 2px; color: #454356; font-size: .88rem; font-weight: 600; cursor: pointer; }
+.android-workspace .voice-import .voice-diary { min-width: 0; margin: 0; padding: 0 0 12px; border: 0; }
+.voice-import .voice-tools { margin-bottom: 6px; }
+.voice-import .voice-tools .import { position: relative; }
+.voice-import .voice-tools input[type=file] { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.voice-import :is(.voice-diary p, .voice-diary li strong, .voice-diary pre) { overflow-wrap: anywhere; }
+.voice-import .voice-diary li { align-items: center; gap: 5px 9px; }
+.voice-import .voice-diary li > strong { flex: 1 1 55%; min-width: 0; font-size: .88rem; }
+.voice-import .voice-time, .voice-import li > details { flex: 0 0 100%; min-width: 0; }
+.voice-import .voice-time label { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: .78rem; }
+.voice-import .voice-time input { width: auto; }
+.voice-import .voice-diary pre { margin: 7px 0; font: inherit; white-space: pre-wrap; }
+.voice-import .voice-diary textarea { width: 100%; }

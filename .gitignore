@@ -1,10 +1,35 @@
-**/node_modules/
-**/.tmp/
-**/.codex-qa/
-**/dist/
-**/release*/
-**/data/
-**/*.log
-**/.env*
-**/project.private.config.json
-personal-task-workbench-4320-wechat-login-test/wechat-mini-program/
+# Local toolchains & private configuration
+.toolchain/
+mainline.local.json
+.env
+.env.local
+.env.*.local
+
+# Node dependencies
+node_modules/
+runtime/node_modules/
+android/node_modules/
+
+# Compiled binaries & packaged apps
+mainline-notebook
+mainline-notebook.updating
+*.app/
+*.app.updating/
+*.exe
+*.syso
+*.updating
+*.linking
+dist/
+*.apk
+*.aab
+*.mp4
+*.sb-*
+
+# Signing keys & certificates
+*.jks
+*.keystore
+*.p12
+
+# OS metadata
+.DS_Store
+Thumbs.db

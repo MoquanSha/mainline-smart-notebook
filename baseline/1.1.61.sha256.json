@@ -1,0 +1,146 @@
+[
+  {
+    "file": "home-sync.mjs",
+    "sha256": "96CB52DD22C0CD60A7762E95A6DB908CAC6D99B47A21EF24FDA5BFA0C7087E32"
+  },
+  {
+    "file": "package.json",
+    "sha256": "D058B5B9DA0127C9B8DB037FD8E114D23280FFC22D1A74DFE27FA0DF1FFCF018"
+  },
+  {
+    "file": "server.mjs",
+    "sha256": "C83E8FC1BAD9E72D504BEC9EAFB3659683874361BEA5C87A032E17042712C942"
+  },
+  {
+    "file": "ai\\daily-synthesis-prompt.md",
+    "sha256": "522AAF88D78056B4D83D5CB55498B97142ECCF4001503E176E83BB431ED97C98"
+  },
+  {
+    "file": "ai\\daily-synthesis-schema.json",
+    "sha256": "EFDD5A916C614FD5024113F392AB71F95473F90EF46FFC87091AC618467B8258"
+  },
+  {
+    "file": "ai\\organizer-prompt.md",
+    "sha256": "41E2EBB9F681406658D3AC33B7FA49D2DF8C29B97DC677592B22AE832C274ED2"
+  },
+  {
+    "file": "ai\\organizer-schema.json",
+    "sha256": "F57EAF068B94B551F607292839CABD823C8C237E34D2188ED9BBAE327E65AD4E"
+  },
+  {
+    "file": "dist\\favicon.svg",
+    "sha256": "3E8863288C2D43DD33D2A71DE317DCF9198F09932EA8D61E0DEF1B846A865435"
+  },
+  {
+    "file": "dist\\file.svg",
+    "sha256": "2B67812C325C199A02536CDBEEA0C593A72F707D323B72EE3E08DBAB06753BD4"
+  },
+  {
+    "file": "dist\\globe.svg",
+    "sha256": "B614B9BF183925957661AC851498FE1D8029FD43A62FBFED86F9E2624A57E7CF"
+  },
+  {
+    "file": "dist\\index.html",
+    "sha256": "BAA1F1FB08717E3ACF7DA758DA9D7F695955AE84825E6C7584A7A14239EF22FF"
+  },
+  {
+    "file": "dist\\window.svg",
+    "sha256": "644768C4AAEB4767BCE293344EEB0C125FB804A94D801440424072202D85E3A1"
+  },
+  {
+    "file": "dist\\assets\\index-B-pvTKqt.js",
+    "sha256": "E13A0DD0CD483B67F9FE691C0C43F34E59E361A92B7894962C75E5645C4EA42A"
+  },
+  {
+    "file": "dist\\assets\\index-B-pvTKqt.js.map",
+    "sha256": "1910DC18B51D7C5CE6E472C3F41D88A1B5220FD6223E5771FD68852714FF1960"
+  },
+  {
+    "file": "dist\\assets\\index-DJXxs3S8.css",
+    "sha256": "02BC8CD3A3F245B9D6C619DF56A4FCE9B1F6D3FE47F5AAE4CD40A56532C27A68"
+  },
+  {
+    "file": "dist\\assets\\inter-cyrillic-ext-wght-normal-BOeWTOD4.woff2",
+    "sha256": "CA157063339AC4AD418F214F3ABFED119B0798AB4D377386CE5C9E5A7A435EBD"
+  },
+  {
+    "file": "dist\\assets\\inter-cyrillic-wght-normal-DqGufNeO.woff2",
+    "sha256": "71D5EE93CC1E9F1D520A3A8B66456DE18C7879D8DF09D57FCD2EAFF75FEF0075"
+  },
+  {
+    "file": "dist\\assets\\inter-greek-ext-wght-normal-DlzME5K_.woff2",
+    "sha256": "6E9E020A25F9B56D418F2C085B1D3C09725A4DA23FE693A5B463064606732190"
+  },
+  {
+    "file": "dist\\assets\\inter-greek-wght-normal-CkhJZR-_.woff2",
+    "sha256": "1BE3448E292FBF05FFE176FE1E43F135013D50B1E7D324AD1A558F623D3BB6F6"
+  },
+  {
+    "file": "dist\\assets\\inter-latin-ext-wght-normal-DO1Apj_S.woff2",
+    "sha256": "34B9C504CAB7A73E37B746343A449132E56CF7B5481AF2CB81DC74DCFF25C956"
+  },
+  {
+    "file": "dist\\assets\\inter-latin-wght-normal-Dx4kXJAl.woff2",
+    "sha256": "3100E775E8616CD2611BEECFA23A4263D7037586789B43F035236A2E6FBD4C62"
+  },
+  {
+    "file": "dist\\assets\\inter-vietnamese-wght-normal-CBcvBZtf.woff2",
+    "sha256": "5C66F9E07E90C6D4AC4922CC68D60DE26C17B1858E677FB5E603FCE3952B3FF2"
+  },
+  {
+    "file": "electron\\account-preload.cjs",
+    "sha256": "0DF8C8FF43FBE74952981306EB80FA11922C8950AA76C61BB91CDC48C532FAE8"
+  },
+  {
+    "file": "electron\\account.css",
+    "sha256": "49FC50FEB1553F8169F25CD79FA0DDDA1409AF5FC02E699E968061509CBCDE0E"
+  },
+  {
+    "file": "electron\\account.html",
+    "sha256": "B542ACDE97C82D53F0C9438B3BE5FF5401AF8ADAB9B3C383CB3022B06D205EB1"
+  },
+  {
+    "file": "electron\\account.js",
+    "sha256": "1BA3CF37FA9817B0ADFE561807A2B2613839A2CEC1419220ABA5A53CDF800E55"
+  },
+  {
+    "file": "electron\\cloud-sync.cjs",
+    "sha256": "9D3FE322F289EEECBC6EEF0751A5C6BEE0B1B6F0F2700B7707BE0445889C3763"
+  },
+  {
+    "file": "electron\\home-credentials.cjs",
+    "sha256": "5E944EE143CC1CB83F03E41162AC41BACBF668D187E3A82CF8C88B9E1A9B246F"
+  },
+  {
+    "file": "electron\\home-tunnel-client.cjs",
+    "sha256": "92BD314E4228C29614A7AD452FDF5157DB2A514374916A44069F70B6144BB4E8"
+  },
+  {
+    "file": "electron\\main.cjs",
+    "sha256": "5E51AE5729CB5B43593DC939B4023DFC986BEEF9C331FDFCC82D84AAA79F8229"
+  },
+  {
+    "file": "electron\\preload.cjs",
+    "sha256": "E3167C1FBFD4E1760E07E1AB84097397BE874981490C6649A0F28AE675EE28F2"
+  },
+  {
+    "file": "electron\\profile-manager.cjs",
+    "sha256": "B3B110F8148A9E0901BA840D098B5545D996F7117B15B8F22429576FC92F70EF"
+  },
+  {
+    "file": "electron\\todo-lineage.cjs",
+    "sha256": "AA40FFE9E76B585C44A5F26C26B66C48719343B190EE704470A2F2ECF24F4F44"
+  },
+  {
+    "file": "electron\\window-recovery.cjs",
+    "sha256": "861FA0DD7E850BBEF5414F7587CC5A90DBBC1E81266DF7D57E83E4315BF61A12"
+  },
+  {
+    "file": "hooks\\codex-capture.mjs",
+    "sha256": "3FAFC51DDCFA18C3999591B67D2993990E9B9942A413045134D2D7A52D65FA4C"
+  },
+  {
+    "file": "public\\favicon.svg",
+    "sha256": "3E8863288C2D43DD33D2A71DE317DCF9198F09932EA8D61E0DEF1B846A865435"
+  }
+]

@@ -1,0 +1,22 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["picks"],
+  "properties": {
+    "picks": {
+      "type": "array",
+      "maxItems": 4,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["todoId", "nextStep", "reason", "evidence"],
+        "properties": {
+          "todoId": {"type": "string", "minLength": 1},
+          "nextStep": {"type": "string", "minLength": 1, "maxLength": 72},
+          "reason": {"type": "string", "minLength": 1, "maxLength": 72},
+          "evidence": {"type": "string", "minLength": 2, "maxLength": 96}
+        }
+      }
+    }
+  }
+}
